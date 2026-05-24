@@ -14,14 +14,14 @@ npm run dev
 公開URLは次の形になります。
 
 ```text
-https://mcwgw408-oss.github.io/AI-Labo/
+https://mcwgw408-oss.github.io/AI-Labo-/
 ```
 
 ### 1. GitHubでリポジトリを作る
 
 GitHubで新しいリポジトリを作成します。
 
-- Repository name: `AI-Labo`
+- Repository name: `AI-Labo-`
 - Public / Private: `Public`
 - README、.gitignore、license は追加しない
 
