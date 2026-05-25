@@ -86,7 +86,31 @@ const statuses = {
   logs: ['実験中', '記録済み', '再検証', '活用済み'],
 };
 
+const statusColors = {
+  構想中: { text: '#8a5700', bg: '#fff4d6', border: '#f2c45b' },
+  下書き: { text: '#1d5f99', bg: '#e3f2ff', border: '#75b8eb' },
+  公開候補: { text: '#6c3fa0', bg: '#f0e8ff', border: '#b995ea' },
+  公開済み: { text: '#147249', bg: '#e5f7ed', border: '#67c98d' },
+  作りたい: { text: '#8a5700', bg: '#fff4d6', border: '#f2c45b' },
+  設計中: { text: '#1d5f99', bg: '#e3f2ff', border: '#75b8eb' },
+  制作中: { text: '#9a4d12', bg: '#fff0e1', border: '#eea96d' },
+  完成: { text: '#147249', bg: '#e5f7ed', border: '#67c98d' },
+  実験中: { text: '#8a5700', bg: '#fff4d6', border: '#f2c45b' },
+  記録済み: { text: '#147249', bg: '#e5f7ed', border: '#67c98d' },
+  再検証: { text: '#6c3fa0', bg: '#f0e8ff', border: '#b995ea' },
+  活用済み: { text: '#315f61', bg: '#e0f5f3', border: '#6fc9c1' },
+};
+
 const priorities = ['高', '中', '低'];
+
+function getStatusStyle(status) {
+  const color = statusColors[status] ?? statusColors.構想中;
+  return {
+    '--status-text': color.text,
+    '--status-bg': color.bg,
+    '--status-border': color.border,
+  };
+}
 
 function loadData() {
   try {
@@ -306,7 +330,7 @@ function App() {
 
             <div className="cards">
               {filteredItems.map((item) => (
-                <article className="idea-card" key={item.id}>
+                <article className="idea-card" key={item.id} style={getStatusStyle(item.status)}>
                   <div className="card-topline">
                     <span className="status-pill">
                       <CheckCircle2 size={15} />
