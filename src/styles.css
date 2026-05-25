@@ -313,6 +313,7 @@ select:focus {
   display: grid;
   gap: 12px;
   padding: 16px;
+  border-left: 5px solid var(--status-border, #67c98d);
 }
 
 .card-topline,
@@ -341,8 +342,9 @@ select:focus {
 
 .status-pill {
   padding: 6px 9px;
-  background: #e9f8ee;
-  color: #147249;
+  border: 1px solid color-mix(in srgb, var(--status-border, #67c98d) 58%, white);
+  background: var(--status-bg, #e9f8ee);
+  color: var(--status-text, #147249);
 }
 
 .icon-button {
