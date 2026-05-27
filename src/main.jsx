@@ -5,7 +5,6 @@ import {
   BookOpenText,
   Boxes,
   CalendarDays,
-  CheckCircle2,
   ClipboardList,
   Lightbulb,
   Plus,
@@ -200,6 +199,13 @@ function App() {
     });
   }
 
+  function updateItem(id, changes) {
+    persist({
+      ...data,
+      [activeTab]: items.map((item) => (item.id === id ? { ...item, ...changes } : item)),
+    });
+  }
+
   return (
     <main className="app-shell">
       <section className="hero">
@@ -332,10 +338,19 @@ function App() {
               {filteredItems.map((item) => (
                 <article className="idea-card" key={item.id} style={getStatusStyle(item.status)}>
                   <div className="card-topline">
-                    <span className="status-pill">
-                      <CheckCircle2 size={15} />
-                      {item.status}
-                    </span>
+                    <label className="status-pill">
+                      <span className="sr-only">{item.title}の状態</span>
+                      <select
+                        className="status-select"
+                        value={item.status}
+                        onChange={(event) => updateItem(item.id, { status: event.target.value })}
+                        aria-label={`${item.title}の状態を変更`}
+                      >
+                        {statuses[activeTab].map((status) => (
+                          <option key={status}>{status}</option>
+                        ))}
+                      </select>
+                    </label>
                     <button
                       className="icon-button"
                       type="button"
